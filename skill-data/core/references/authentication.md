@@ -146,14 +146,14 @@ agent-browser get url  # Should be dashboard, not login
 
 ## Plugins
 
-Use credential provider plugins when credentials live in external vault software. Plugins are configured in `agent-browser.json` and run as external executables over the `agent-browser.plugin.v1` stdio JSON protocol.
+Use credential provider plugins when credentials live in external vault software. Plugins are configured in user-level `~/.agent-browser/config.json` (or an explicit `--config` / `AGENT_BROWSER_CONFIG` file) and run as external executables over the `agent-browser.plugin.v1` stdio JSON protocol. Auto-discovered `./agent-browser.json` plugin commands are ignored so a repository cannot inject a process.
 
 Add a plugin with `plugin add`. A plain `name` or `@scope/name` resolves from npm; `owner/repo` resolves from GitHub:
 
 ```bash
-agent-browser plugin add agent-browser-plugin-vault --name vault
-agent-browser plugin add @company/agent-browser-plugin-vault --name vault
-agent-browser plugin add org/agent-browser-plugin-cloud-browser
+agent-browser plugin add agent-browser-plugin-vault --name vault --global
+agent-browser plugin add @company/agent-browser-plugin-vault --name vault --global
+agent-browser plugin add org/agent-browser-plugin-cloud-browser --global
 ```
 
 ```json

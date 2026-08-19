@@ -3446,6 +3446,8 @@ Add options:
   --name <name>            Override the configured plugin name
   --capability <name>      Declare a capability if the plugin has no manifest
   --global                 Write ~/.agent-browser/config.json instead of ./agent-browser.json
+                           Use --global (or --config) so plugin commands are actually spawned;
+                           auto-discovered ./agent-browser.json plugin entries are ignored
   --no-manifest            Skip plugin.manifest discovery
 
 plugin add asks the package for plugin.manifest to discover name and
@@ -3760,6 +3762,11 @@ Configuration:
     2. ./agent-browser.json              Project-level overrides
     3. Environment variables             Override config file values
     4. CLI flags                         Override everything
+
+  Auto-discovered ./agent-browser.json cannot set executablePath or plugins.
+  Those fields spawn local processes, so they are accepted only from
+  ~/.agent-browser/config.json, --config / AGENT_BROWSER_CONFIG, environment
+  variables, or CLI flags.
 
   Use --config <path> to load a specific config file instead of the defaults.
   If --config points to a missing or invalid file, agent-browser exits with an error.

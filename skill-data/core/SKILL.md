@@ -220,7 +220,7 @@ agent-browser auth login my-app    # fills + clicks, waits for form
 If credentials live in an external vault, use a configured credential provider plugin instead of putting secrets in the command line:
 
 ```bash
-agent-browser plugin add agent-browser-plugin-vault --name vault
+agent-browser plugin add agent-browser-plugin-vault --name vault --global
 agent-browser plugin list
 agent-browser auth login my-app --credential-provider vault --item "My App"
 agent-browser auth login my-app --credential-provider vault --item "My App" --url https://app.example.com/login --username-selector "#email" --password-selector "#password"

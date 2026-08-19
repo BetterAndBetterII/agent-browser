@@ -809,7 +809,7 @@ agent-browser plugin add @company/agent-browser-plugin-vault --name vault
 agent-browser plugin add org/agent-browser-plugin-cloud-browser
 ```
 
-References are resolved by shape: `name` uses npm, `@scope/name` uses npm, and `owner/repo` uses GitHub. `plugin add` writes `./agent-browser.json` by default; use `--global` for `~/.agent-browser/config.json`.
+References are resolved by shape: `name` uses npm, `@scope/name` uses npm, and `owner/repo` uses GitHub. `plugin add` writes `./agent-browser.json` by default. Use `--global` so the plugin is spawned automatically; auto-discovered project plugin commands are ignored unless you pass `--config` or `AGENT_BROWSER_CONFIG`.
 
 Plugin packages should support `plugin.manifest` so `plugin add` can discover their name and capabilities automatically. If a plugin does not support manifests, pass `--capability <name>` during add.
 
@@ -1045,7 +1045,7 @@ Create an `agent-browser.json` file to set persistent defaults instead of repeat
 **Locations (lowest to highest priority):**
 
 1. `~/.agent-browser/config.json`: user-level defaults
-2. `./agent-browser.json`: project-level overrides (in working directory)
+2. `./agent-browser.json`: project-level overrides (in working directory). Auto-discovered project files cannot set `executablePath` or `plugins`; those fields spawn local processes and are accepted only from user-level config, `--config` / `AGENT_BROWSER_CONFIG`, environment variables, or CLI flags.
 3. `AGENT_BROWSER_*` environment variables override config file values
 4. CLI flags override everything
 
@@ -1089,7 +1089,7 @@ A [JSON Schema](agent-browser.schema.json) is available for IDE autocomplete and
 
 Boolean flags accept an optional `true`/`false` value to override config settings. For example, `--headed false` disables `"headed": true` from config. A bare `--headed` is equivalent to `--headed true`.
 
-Auto-discovered config files that are missing are silently ignored. If `--config <path>` points to a missing or invalid file, agent-browser exits with an error. Extensions from user and project configs are merged (concatenated), not replaced.
+Auto-discovered config files that are missing are silently ignored. If `--config <path>` points to a missing or invalid file, agent-browser exits with an error. Extensions from user and project configs are merged (concatenated), not replaced. Auto-discovered `./agent-browser.json` `executablePath` and `plugins` values are ignored so a repository cannot choose the browser binary or a plugin command. Put those fields in `~/.agent-browser/config.json`, or pass `--config`, `AGENT_BROWSER_CONFIG`, `AGENT_BROWSER_EXECUTABLE_PATH` / `AGENT_BROWSER_PLUGINS`, or CLI flags.
 
 > **Tip:** If your project-level `agent-browser.json` contains environment-specific values (paths, proxies), consider adding it to `.gitignore`.
 
